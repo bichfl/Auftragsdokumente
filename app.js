@@ -307,25 +307,11 @@ function populateCustomProfileSettings() {
     }
 	
 	function attachRightPanel(isMobile) {
-
-  console.log("attachRightPanel", isMobile);
-
-  const panel =
-    document.querySelector('#sharedRightPanel .right-panel');
-
-  const target = isMobile
-    ? document.getElementById('mobileRightPanelContainer')
-    : document.getElementById('desktopRightPanelContainer');
-
-  console.log(panel);
-  console.log(target);
-
-  if (panel && target) {
-    target.appendChild(panel);
-  }
+  // Desktop-Komponenten werden durch die beiden separaten Komponenten-Skripte geladen.
+  // Die mobile Rückmeldung wird weiterhin dynamisch in mobileContent aufgebaut.
 }
-	
-    function initUI() {
+
+function initUI() {
   const mobileInput = document.getElementById('mobileInputField');
   const desktopInput = document.getElementById('desktopInputField');
 
@@ -638,7 +624,7 @@ function loadProfileButtons(profileKey, inputId, containerId, isDesktop) {
 	  }
 	});
 
-    document.addEventListener('DOMContentLoaded', loadProfiles);
+    Promise.all([window.auftragsdokumenteReady, window.rueckmeldungReady]).then(loadProfiles).catch(error => console.error('Komponenten konnten nicht geladen werden:', error));
 	
 	let changelogClickCount = 0;
   let clickTimeout;

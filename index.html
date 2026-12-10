@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fertigungsportal</title>
   
-  <link rel="stylesheet" href="https://bichfl.github.io/Auftragsdokumente/style.css?t=4.0.2"> 
+  <link rel="stylesheet" href="style.css"> 
 </head>
 
 <body>
@@ -48,38 +48,8 @@
 
     <div class="main-content">
 
-      <div class="left-panel">
-        <h3>Auftragsdokumente</h3>
-        <div class="button-scroll-container" id="desktopButtonContainer"></div>
-      </div>
-
-      <div class="right-panel">
-        <h3>Rückmeldung</h3>
-        <button onclick="toggleOverlay()">fehlendes Dokument anfordern</button>
-		<button onclick="toggleDichtungswechselOverlay(true)" style="margin-top: 5px; margin-bottom: 20px;">Dichtungswechsel</button>
-		<div class="global-qm-container">
-		  <h3>Qualitätsmeldung</h3>
-		  <div class="qm-header-row">
-		    <input type="text" id="qmPosInputField" placeholder="Pos.Nr.">
-			<div class="qm-toggle-container">
-			  <span id="lblHinweis" data-text="Hinweis" class="qm-label">Hinweis*</span>
- 			  <label class="qm-switch">
-                <input type="checkbox" id="qmPriorityToggle">
-                <span class="qm-slider"></span>
-              </label>
-			  <span id="lblHandlungsbedarf" data-text="Handlungsbedarf" class="qm-label">Handlungsbedarf**</span>
-			</div>
-			<button class="qm-send-btn" onclick="sendQualitaetsmeldung()">Senden</button>
-		  </div>
-		  <div class="input-group">
-			<textarea id="qmDescriptionField" rows="10" placeholder="Problembeschreibung"></textarea>
-		  </div>
-		  <span class="qm-hint-text">* Auftrag läuft - Weiterarbeit möglich / Problem in der Fertigung gelöst</span>
-		  <span class="qm-hint-text">** Auftrag steht - Weiterarbeit NICHT möglich</span>
-	    </div>
-      </div>
-      </div>
-
+      <div id="desktopLeftPanelContainer" class="left-panel"></div>
+      <div id="desktopRightPanelContainer" class="right-panel"></div>
     </div>
   </div>
   
@@ -168,6 +138,8 @@
 
   <div id="readme-popup"></div>
 
-</body> 
-<script src="https://bichfl.github.io/Auftragsdokumente/app.js?t=4.0.2"></script>
+  <script src="auftragsdokumente.js"></script>
+  <script src="rueckmeldung.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>
