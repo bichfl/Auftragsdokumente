@@ -1,3 +1,6 @@
+## [V4.0.3]
+- Code der linken und rechten Spalte in separate Dateien aufgeteilt um Wartung zu vereinfachen
+
 ## [V4.0.2]
 - Benutzerdefinierte Profile ab sofort Passwort geschützt
 
